@@ -17,6 +17,7 @@ export class OrderPage extends BasePage {
   readonly errorPhone: Locator
   readonly searchOrderInput: Input
   readonly searchButton:Button
+  readonly searchOrderPopupCloseButton: Button
 
   constructor(page: Page) {
     super(page)
@@ -32,6 +33,7 @@ export class OrderPage extends BasePage {
     this.errorPhone = page.getByTestId('phone-input-error')
     this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
+    this.searchOrderPopupCloseButton = new Button(page, 'searchOrder-popup-close-button')
   }
 
 }

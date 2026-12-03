@@ -7,6 +7,7 @@ export class SuccessOrderPopup {
   readonly title: Locator
   readonly okButton: Button
   readonly popupCloseButton: Button
+  readonly notificationPopupText: Locator
 
   constructor(page: Page, dataTestId:string) {
     this.page = page
@@ -14,6 +15,7 @@ export class SuccessOrderPopup {
     this.title = this.popupContainer.getByText('Order has been created!')
     this.okButton = new Button(page, 'orderSuccessfullyCreated-popup-ok-button') //page.getByTestId('openStatusPopup-button')
     this.popupCloseButton = new Button(page, 'orderSuccessfullyCreated-popup-close-button')
+    this.notificationPopupText = this.popupContainer.locator('span.notification-popup__text')
   }
 
   async checkVisible(visible = true): Promise<void> {
@@ -21,5 +23,9 @@ export class SuccessOrderPopup {
   }
   async close() {
     await this.okButton.click()
+  }
+
+  async getOrderId(): Promise<number> {
+    return Number((await this.notificationPopupText.innerText()).split(':')[1].trim()) //trim убирает пробелы по левую и по правую сторону от строки
   }
 }
