@@ -5,16 +5,17 @@ import { OrderPage } from '../../pom/pages/OrderPage'
 import { FoundPage } from '../../pom/pages/FoundPage'
 import { UnexpectedErrorPage } from '../../pom/pages/UnexpectedErrorPage'
 
-const beUrl = 'https://backend.tallinn-learning.ee';
-const tempJwt = 'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyLXFhYS1hbGwiLCJleHAiOjE3OTYwNTY4ODQsImlhdCI6MTc5NjAzODg4NH0.xTfKz82LgtF_1dF3lgIJiKFmvMhArEUTHK0BWP05Scfj7PZ3cA3dCcEKPSaAQnczf03FXGIotMg1KdYrNmyoHA'
+const beUrl = 'https://backend.tallinn-learning.ee'
+const tempJwt =
+  'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyLXFhYS1hbGwiLCJleHAiOjE3OTYwNTY4ODQsImlhdCI6MTc5NjAzODg4NH0.xTfKz82LgtF_1dF3lgIJiKFmvMhArEUTHK0BWP05Scfj7PZ3cA3dCcEKPSaAQnczf03FXGIotMg1KdYrNmyoHA'
 const createdOrderResponse = {
-    status: 'OPEN',
-    courierId: null,
-    customerName: 'test',
-    customerPhone: '1234567',
-    comment: 'comment ',
-    id: 21324,
-  }
+  status: 'OPEN',
+  courierId: null,
+  customerName: 'test',
+  customerPhone: '1234567',
+  comment: 'comment ',
+  id: 21324,
+}
 
 const deliveredOrderResponse = {
   status: 'DELIVERED',
@@ -33,8 +34,8 @@ test('TL-22-1 mocked signIn test', async ({ page }) => {
   await loginPage.passwordField.fill(faker.lorem.word(10))
   await page.route(`${beUrl}/login/student`, async (route) => {
     await route.fulfill({
-      status:200,
-      body: tempJwt
+      status: 200,
+      body: tempJwt,
     })
   })
   await loginPage.signInButton.click()
@@ -66,15 +67,16 @@ test('TL-22-2 mocked create order test', async ({ page }) => {
         status: 200,
         body: JSON.stringify(createdOrderResponse),
       })
-    } else if(route.request().method() === 'GET') {
+    } else if (route.request().method() === 'GET') {
     } else {
-        await route.abort();
-      }
-    })
+      await route.abort()
+    }
+  })
   await orderPage.orderButton.click()
   await orderPage.successPopup.checkVisible()
   await expect(orderPage.successPopup.notificationPopupText).toContainText(
-    String(createdOrderResponse.id))
+    String(createdOrderResponse.id),
+  )
   // const innerText = await orderPage.successPopup.notificationPopupText.innerText();
   // expect(innerText.includes(String(createdOrderResponse.id))).toBeTruthy();
 })
@@ -194,4 +196,3 @@ test('TL-22-5 mocked find order returns 500 test', async ({ page }) => {
 
   await unexpectedErrorPage.checkUnexpectedErrorVisible()
 })
-
