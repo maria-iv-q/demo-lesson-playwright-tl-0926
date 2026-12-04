@@ -6,20 +6,56 @@ This project is a **Test Automation Template** designed for the course at **Tall
 - Writing **End-to-End (E2E) Tests**.
 - Using **Mocks** with **Playwright**.
 
-## Configuration Instructions
+## Requirements
 
-### Step 1: Rename the File
-Rename the provided `prod.env.example` file to `prod.env` in the root directory of the project.
+- Node.js and npm.
 
-### Step 2: Fill in the Values
-Open the `prod.env` file and fill in the following fields with the required configuration values:
+## Installation and configuration
 
-- **TEST_USERNAME**: The username for the service.
-- **TEST_PASSWORD**: The password for the service.
-- **URL**: The base URL for the service.
+1. Install the project dependencies from the lock file:
 
-Example:
-```plaintext
-TEST_USERNAME=myUsername
-TEST_PASSWORD=myPassword
-URL=https://example.com
+   ```powershell
+   npm ci
+   ```
+
+2. Create the local environment file from the example:
+
+   ```powershell
+   Copy-Item env\prod.env.example env\prod.env
+   ```
+
+3. Set the required values in `env/prod.env`:
+
+   - `TEST_USERNAME` — the username for the service.
+   - `TEST_PASSWORD` — the password for the service.
+   - `URL` — the service base URL (the example uses `https://fe-delivery.tallinn-learning.ee`).
+
+   The local `env/prod.env` file is ignored by Git; do not commit credentials.
+
+4. Install Playwright browsers if they are not installed yet:
+
+   ```powershell
+   npx playwright install
+   ```
+
+## Running tests
+
+Run the complete test suite across the configured projects (`chromium`, `firefox`, and `webkit`):
+
+```powershell
+npm test
+```
+
+Run just the mocked delivered-order test in Chromium:
+
+```powershell
+npm test -- --project=chromium tests/ui/uiOnMocks.spec.ts -g "TL-22-4"
+```
+
+## Viewing the Playwright report
+
+The Playwright HTML reporter writes its report to `playwright-report` after a test run. Open the most recent report with:
+
+```powershell
+npx playwright show-report
+```
