@@ -1,17 +1,16 @@
 import { expect, test } from '@playwright/test'
+import { LoginPage } from '../../pom/pages/LoginPage'
 
 test('sign-in form cannot be submitted with empty required fields', async ({ page }) => {
-  await page.goto('https://fe-delivery.tallinn-learning.ee/signin')
+  const loginPage = new LoginPage(page)
+  await loginPage.open()
 
-  const usernameField = page.getByTestId('username-input')
-  const passwordField = page.getByTestId('password-input')
+  await expect(loginPage.usernameField).toHaveValue('')
+  await expect(loginPage.passwordField).toHaveValue('')
 
-  await expect(usernameField).toHaveValue('')
-  await expect(passwordField).toHaveValue('')
+  await loginPage.signInButton.click()
 
-  await page.getByTestId('signIn-button').click()
-
-  expect(await usernameField.evaluate((element) => element.matches(':invalid'))).toBe(true)
-  expect(await passwordField.evaluate((element) => element.matches(':invalid'))).toBe(true)
+  expect(await loginPage.usernameField.evaluate((element) => element.matches(':invalid'))).toBe(true)
+  expect(await loginPage.passwordField.evaluate((element) => element.matches(':invalid'))).toBe(true)
   await expect(page).toHaveURL('https://fe-delivery.tallinn-learning.ee/signin')
 })
