@@ -3,6 +3,7 @@ import { Button } from '../atoms/Button'
 import { Input } from '../atoms/Input'
 import {SuccessOrderPopup} from '../molecule/SuccessOrderPopup'
 import { BasePage } from './BasePage'
+import { SERVICE_URL } from '../../config/env-data'
 
 export class OrderPage extends BasePage {
   readonly page: Page
@@ -34,6 +35,10 @@ export class OrderPage extends BasePage {
     this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
     this.searchOrderPopupCloseButton = new Button(page, 'searchOrder-popup-close-button')
+  }
+
+  async goto(): Promise<void> {
+  await this.page.goto(SERVICE_URL)
   }
 
 }

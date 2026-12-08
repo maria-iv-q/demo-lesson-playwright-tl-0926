@@ -22,4 +22,6 @@ export abstract class BasePage {
   async checkFooter(): Promise<void> {
     await expect(this.footer).toBeVisible()
   }
+
+
 }

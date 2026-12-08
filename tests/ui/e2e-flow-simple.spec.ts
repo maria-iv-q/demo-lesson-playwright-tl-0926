@@ -1,4 +1,4 @@
-import { test } from '@playwright/test'
+import { test } from '../../fixtures/delivery.fixture'
 import { LoginPage } from '../../pom/pages/LoginPage'
 import { faker } from '@faker-js/faker/locale/en'
 import { PASSWORD, USERNAME } from '../../config/env-data'
@@ -23,4 +23,19 @@ test('TL-17-2 login with correct credentials and verify order creation page', as
   await orderCreationPage.usernameField.checkVisible()
   await orderCreationPage.phoneField.checkVisible()
   await orderCreationPage.commentField.checkVisible()
+})
+
+test('TL-23-1 verify order creation page', async ({ OrderCreation }) => {
+  await OrderCreation.statusButton.checkVisible()
+  await OrderCreation.usernameField.checkVisible()
+  await OrderCreation.phoneField.checkVisible()
+  await OrderCreation.commentField.checkVisible()
+})
+
+test('TL-23-2 verify order creation page', async ({ OrderCreation, orderId }) => {
+  console.log(orderId)
+  await OrderCreation.statusButton.checkVisible()
+  await OrderCreation.usernameField.checkVisible()
+  await OrderCreation.phoneField.checkVisible()
+  await OrderCreation.commentField.checkVisible()
 })
