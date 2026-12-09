@@ -10,7 +10,7 @@ export abstract class BaseAtom {
   }
 
   async checkVisible(visible = true): Promise<void> {
-    await expect(this.atomLoc).toBeVisible({ visible: visible })
+  await expect(this.atomLoc).toBeVisible({ visible: visible })
   }
 
   async checkAttached(attached = true): Promise<void> {

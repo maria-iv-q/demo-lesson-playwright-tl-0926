@@ -3,6 +3,8 @@ import { LoginPage } from '../../pom/pages/LoginPage'
 import { faker } from '@faker-js/faker/locale/en'
 import { PASSWORD, USERNAME } from '../../config/env-data'
 import { OrderPage } from '../../pom/pages/OrderPage'
+import { FoundPage } from '../../pom/pages/FoundPage'
+import { expect } from '@playwright/test'
 
 test('TL-17-1 signIn button disabled when incorrect data inserted', async ({ page }) => {
   const loginPage = new LoginPage(page)
@@ -38,4 +40,12 @@ test('TL-23-2 verify order creation page', async ({ OrderCreation, orderId }) =>
   await OrderCreation.usernameField.checkVisible()
   await OrderCreation.phoneField.checkVisible()
   await OrderCreation.commentField.checkVisible()
+})
+
+test('TL-23-3 find delivered order test', async ({ OrderCreation, deliveredOrderId, mainPage }) => {
+  await OrderCreation.statusButton.click()
+  await OrderCreation.searchOrderInput.fill(deliveredOrderId)
+  await OrderCreation.searchButton.click()
+  await expect(mainPage.orderDetailsBlock).toBeVisible()
+  await expect(mainPage.deliveredStatus).toBeVisible()
 })
