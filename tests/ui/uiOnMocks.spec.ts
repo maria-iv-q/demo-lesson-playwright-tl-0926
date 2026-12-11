@@ -6,8 +6,7 @@ import { FoundPage } from '../../pom/pages/FoundPage'
 import { UnexpectedErrorPage } from '../../pom/pages/UnexpectedErrorPage'
 
 const beUrl = 'https://backend.tallinn-learning.ee'
-const tempJwt =
-  'eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyLXFhYS1hbGwiLCJleHAiOjE3OTYwNTY4ODQsImlhdCI6MTc5NjAzODg4NH0.xTfKz82LgtF_1dF3lgIJiKFmvMhArEUTHK0BWP05Scfj7PZ3cA3dCcEKPSaAQnczf03FXGIotMg1KdYrNmyoHA'
+const tempJwt = 'test'
 const createdOrderResponse = {
   status: 'OPEN',
   courierId: null,

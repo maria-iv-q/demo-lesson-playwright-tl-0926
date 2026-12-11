@@ -8,14 +8,16 @@ export class SuccessOrderPopup {
   readonly okButton: Button
   readonly popupCloseButton: Button
   readonly notificationPopupText: Locator
+  readonly titleEt: Locator
 
-  constructor(page: Page, dataTestId:string) {
+  constructor(page: Page, dataTestId: string) {
     this.page = page
     this.popupContainer = page.getByTestId(dataTestId)
     this.title = this.popupContainer.getByText('Order has been created!')
     this.okButton = new Button(page, 'orderSuccessfullyCreated-popup-ok-button') //page.getByTestId('openStatusPopup-button')
     this.popupCloseButton = new Button(page, 'orderSuccessfullyCreated-popup-close-button')
     this.notificationPopupText = this.popupContainer.locator('span.notification-popup__text')
+    this.titleEt = this.popupContainer.getByText('Tellimus on loodud!')
   }
 
   async checkVisible(visible = true): Promise<void> {

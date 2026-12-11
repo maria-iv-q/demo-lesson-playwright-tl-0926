@@ -49,3 +49,12 @@ test('TL-23-3 find delivered order test', async ({ OrderCreation, deliveredOrder
   await expect(mainPage.orderDetailsBlock).toBeVisible()
   await expect(mainPage.deliveredStatus).toBeVisible()
 })
+
+test('TL-23-4 create order', async ({ OrderCreation }) => {
+  await OrderCreation.usernameField.fill(faker.lorem.word(2))
+  await OrderCreation.phoneField.fill(faker.lorem.word(6))
+  await OrderCreation.commentField.fill(faker.lorem.word(8))
+  await OrderCreation.orderButton.click()
+  await OrderCreation.successPopup.checkVisible()
+  await expect(OrderCreation.successPopup.titleEt).toBeVisible()
+})

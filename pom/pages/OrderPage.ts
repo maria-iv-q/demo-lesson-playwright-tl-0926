@@ -17,8 +17,9 @@ export class OrderPage extends BasePage {
   readonly errorUsername: Locator
   readonly errorPhone: Locator
   readonly searchOrderInput: Input
-  readonly searchButton:Button
+  readonly searchButton: Button
   readonly searchOrderPopupCloseButton: Button
+  readonly notificationPopupText: Locator
 
   constructor(page: Page) {
     super(page)
@@ -35,10 +36,11 @@ export class OrderPage extends BasePage {
     this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
     this.searchOrderPopupCloseButton = new Button(page, 'searchOrder-popup-close-button')
+    this.notificationPopupText = this.page.locator('span.notification-popup__text')
   }
 
   async goto(): Promise<void> {
-  await this.page.goto(SERVICE_URL)
+    await this.page.goto(SERVICE_URL)
   }
 
 }
